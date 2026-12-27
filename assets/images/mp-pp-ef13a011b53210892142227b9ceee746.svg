@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+<title id="title">流水线并行时序：GPipe 与 1F1B</title>
+<desc id="desc">GPipe 先全部前向再全部反向，气泡大且激活占用高；1F1B 交替执行前向与反向，气泡相同但激活峰值显著降低。</desc><style>@media(prefers-color-scheme:dark){[fill="#f8f8f2"]{fill:#10151e}[fill="#183730"]{fill:#ebefff}[fill="#465b53"]{fill:#b5bfd3}[fill="#def0e8"]{fill:#172f36}[fill="#ffedd2"]{fill:#47351f}[fill="#176453"]{fill:#51dbbe}[stroke="#7cb1a4"]{stroke:#51dbbe}[fill="#9b551a"]{fill:#ffca85}[stroke="#d0a36e"]{stroke:#ffca85}}</style>
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#176453"/></marker>
+<marker id="aro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#9b551a"/></marker>
+<marker id="arb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#2c5f8a"/></marker>
+</defs>
+<rect width="900" height="470" rx="18" fill="#f8f8f2"/>
+<g font-family="system-ui, sans-serif" fill="#183730">
+<text x="28" y="42" font-size="22" font-weight="700" text-anchor="start">图 4  流水线并行 PP：GPipe 与 1F1B 时序（4 个 Stage，4 个 Micro-batch）</text>
+<text x="28" y="68" font-size="15" font-weight="700" text-anchor="start">GPipe：全部前向 → 全部反向（激活须留存全部 Micro-batch）</text>
+<text x="28" y="98" font-size="13" font-weight="700" text-anchor="start">S0</text>
+<rect x="70" y="78" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="101.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="136" y="78" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="167.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="202" y="78" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="268" y="78" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="334" y="78" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="365.0" y="98" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="400" y="78" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="431.0" y="98" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="466" y="78" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="497.0" y="98" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="532" y="78" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="563.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="598" y="78" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="664" y="78" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="695.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="730" y="78" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="97.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="796" y="78" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="827.0" y="98" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<text x="28" y="134" font-size="13" font-weight="700" text-anchor="start">S1</text>
+<rect x="70" y="114" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="134" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="114" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="167.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="202" y="114" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="268" y="114" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="334" y="114" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="365.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="400" y="114" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="431.0" y="134" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="466" y="114" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="497.0" y="134" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="532" y="114" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="563.0" y="134" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="598" y="114" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="664" y="114" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="695.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="730" y="114" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="796" y="114" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="827.0" y="133.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<text x="28" y="170" font-size="13" font-weight="700" text-anchor="start">S2</text>
+<rect x="70" y="150" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="170" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="150" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="167.0" y="170" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="202" y="150" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="268" y="150" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="334" y="150" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="365.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="400" y="150" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="431.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="466" y="150" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="497.0" y="170" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="532" y="150" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="563.0" y="170" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="598" y="150" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="629.0" y="170" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="664" y="150" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="695.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="730" y="150" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="796" y="150" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="827.0" y="169.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<text x="28" y="206" font-size="13" font-weight="700" text-anchor="start">S3</text>
+<rect x="70" y="186" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="206" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="186" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="167.0" y="206" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="202" y="186" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="233.0" y="206" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="268" y="186" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="334" y="186" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="365.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="400" y="186" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="431.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="466" y="186" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="497.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="532" y="186" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="563.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="598" y="186" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="664" y="186" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="695.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="730" y="186" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="205.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="796" y="186" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="827.0" y="206" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<text x="28" y="246" font-size="15" font-weight="700" text-anchor="start">1F1B：稳态下一前一后交替（每个 Stage 只留存约 1 个在途 Micro-batch 的激活）</text>
+<text x="28" y="276" font-size="13" font-weight="700" text-anchor="start">S0</text>
+<rect x="70" y="256" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="101.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="136" y="256" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="167.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="202" y="256" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="268" y="256" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="334" y="256" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="365.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="400" y="256" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="431.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="466" y="256" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="497.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="532" y="256" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="563.0" y="275.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="598" y="256" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="629.0" y="276" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="664" y="256" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="695.0" y="276" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="730" y="256" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="761.0" y="276" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="796" y="256" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="827.0" y="276" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<text x="28" y="312" font-size="13" font-weight="700" text-anchor="start">S1</text>
+<rect x="70" y="292" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="312" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="292" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="167.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="202" y="292" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="268" y="292" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="334" y="292" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="365.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="400" y="292" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="431.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="466" y="292" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="497.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="532" y="292" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="563.0" y="312" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="598" y="292" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="664" y="292" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="695.0" y="312" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="730" y="292" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="311.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="796" y="292" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="827.0" y="312" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<text x="28" y="348" font-size="13" font-weight="700" text-anchor="start">S2</text>
+<rect x="70" y="328" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="348" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="328" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="167.0" y="348" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="202" y="328" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="233.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="268" y="328" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="334" y="328" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="365.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="400" y="328" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="431.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="466" y="328" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="497.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="532" y="328" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="563.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="598" y="328" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="664" y="328" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="695.0" y="348" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="730" y="328" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="761.0" y="348" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="796" y="328" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="827.0" y="347.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<text x="28" y="384" font-size="13" font-weight="700" text-anchor="start">S3</text>
+<rect x="70" y="364" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="101.0" y="384" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="136" y="364" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="167.0" y="384" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="202" y="364" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="233.0" y="384" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<rect x="268" y="364" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="299.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">F1</text>
+<rect x="334" y="364" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="365.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">B1</text>
+<rect x="400" y="364" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="431.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">F2</text>
+<rect x="466" y="364" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="497.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">B2</text>
+<rect x="532" y="364" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="563.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">F3</text>
+<rect x="598" y="364" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="629.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">B3</text>
+<rect x="664" y="364" width="62" height="30" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="695.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">F4</text>
+<rect x="730" y="364" width="62" height="30" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="761.0" y="383.32" font-size="12" font-weight="700" text-anchor="middle">B4</text>
+<rect x="796" y="364" width="62" height="30" rx="6" fill="#eeeee6" stroke="#d8d8cc"/>
+<text x="827.0" y="384" font-size="11" fill="#465b53" text-anchor="middle">气泡</text>
+<text x="28" y="452" font-size="13" fill="#465b53" text-anchor="start">气泡率 ≈ (P - 1) / (M + P - 1)：P 为 Stage 数、M 为 Micro-batch 数。增大 M 降气泡，但增加激活与调度开销。</text>
+</g></svg>

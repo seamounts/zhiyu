@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+<title id="title">多维并行部署拓扑：128 卡的分组与放置</title>
+<desc id="desc">TP 组落在单机 NVLink 域内，PP 跨机相邻，DP 跨度最大；Rank 编号按 TP 最内层递增。</desc><style>@media(prefers-color-scheme:dark){[stroke="#b0c7be"]{stroke:#344359}[fill="#f8f8f2"]{fill:#10151e}[fill="#ffffff"]{fill:#151e2c}[fill="#183730"]{fill:#ebefff}[fill="#465b53"]{fill:#b5bfd3}[fill="#def0e8"]{fill:#172f36}[fill="#ffedd2"]{fill:#47351f}[fill="#176453"]{fill:#51dbbe}[stroke="#7cb1a4"]{stroke:#51dbbe}[fill="#9b551a"]{fill:#ffca85}[stroke="#d0a36e"]{stroke:#ffca85}}</style>
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#176453"/></marker>
+<marker id="aro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#9b551a"/></marker>
+<marker id="arb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#2c5f8a"/></marker>
+</defs>
+<rect width="900" height="470" rx="18" fill="#f8f8f2"/>
+<g font-family="system-ui, sans-serif" fill="#183730">
+<text x="28" y="42" font-size="22" font-weight="700" text-anchor="start">图 6  多维并行部署：128 卡 = TP 8 × PP 4 × DP 4</text>
+<rect x="28" y="66" width="202" height="150" rx="12" fill="#ffffff" stroke="#b0c7be"/>
+<text x="129" y="90" font-size="14" font-weight="700" text-anchor="middle">节点 0（8 × GPU）</text>
+<rect x="42" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="62.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R0</text>
+<rect x="88" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="108.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R1</text>
+<rect x="134" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="154.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R2</text>
+<rect x="180" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="200.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R3</text>
+<rect x="42" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="62.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R4</text>
+<rect x="88" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="108.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R5</text>
+<rect x="134" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="154.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R6</text>
+<rect x="180" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="200.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R7</text>
+<text x="129" y="202" font-size="11" fill="#465b53" text-anchor="middle">机内 NVLink 全互联：一个 TP 组</text>
+<rect x="246" y="66" width="202" height="150" rx="12" fill="#ffffff" stroke="#b0c7be"/>
+<text x="347" y="90" font-size="14" font-weight="700" text-anchor="middle">节点 1（8 × GPU）</text>
+<rect x="260" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="280.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R8</text>
+<rect x="306" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="326.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R9</text>
+<rect x="352" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="372.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R10</text>
+<rect x="398" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="418.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R11</text>
+<rect x="260" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="280.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R12</text>
+<rect x="306" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="326.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R13</text>
+<rect x="352" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="372.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R14</text>
+<rect x="398" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="418.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R15</text>
+<text x="347" y="202" font-size="11" fill="#465b53" text-anchor="middle">机内 NVLink 全互联：一个 TP 组</text>
+<rect x="464" y="66" width="202" height="150" rx="12" fill="#ffffff" stroke="#b0c7be"/>
+<text x="565" y="90" font-size="14" font-weight="700" text-anchor="middle">节点 2（8 × GPU）</text>
+<rect x="478" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="498.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R16</text>
+<rect x="524" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="544.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R17</text>
+<rect x="570" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="590.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R18</text>
+<rect x="616" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="636.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R19</text>
+<rect x="478" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="498.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R20</text>
+<rect x="524" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="544.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R21</text>
+<rect x="570" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="590.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R22</text>
+<rect x="616" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="636.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R23</text>
+<text x="565" y="202" font-size="11" fill="#465b53" text-anchor="middle">机内 NVLink 全互联：一个 TP 组</text>
+<rect x="682" y="66" width="202" height="150" rx="12" fill="#ffffff" stroke="#b0c7be"/>
+<text x="783" y="90" font-size="14" font-weight="700" text-anchor="middle">节点 3（8 × GPU）</text>
+<rect x="696" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="716.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R24</text>
+<rect x="742" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="762.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R25</text>
+<rect x="788" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="808.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R26</text>
+<rect x="834" y="102" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="854.0" y="124.96" font-size="11" font-weight="700" text-anchor="middle">R27</text>
+<rect x="696" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="716.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R28</text>
+<rect x="742" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="762.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R29</text>
+<rect x="788" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="808.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R30</text>
+<rect x="834" y="150" width="40" height="38" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="854.0" y="172.96" font-size="11" font-weight="700" text-anchor="middle">R31</text>
+<text x="783" y="202" font-size="11" fill="#465b53" text-anchor="middle">机内 NVLink 全互联：一个 TP 组</text>
+<text x="28" y="240" font-size="16" font-weight="700" text-anchor="start">分组（每个 Rank 同时属于三个组）</text>
+<rect x="28" y="254" width="844" height="52" rx="10" fill="#def0e8" stroke="#7cb1a4"/>
+<text x="450.0" y="285.04" font-size="14" text-anchor="middle"></text>
+<text x="44" y="276" font-size="14" text-anchor="start">TP 组（8 卡）：Rank 0–7、8–15、…… 共 16 组 —— 机内，每层 AllReduce，带宽与延迟要求最高</text>
+<text x="44" y="298" font-size="13" fill="#465b53" text-anchor="start">编号原则：TP 维度最内层连续编号，保证同组 Rank 物理相邻</text>
+<rect x="28" y="314" width="844" height="52" rx="10" fill="#e3ecf7" stroke="#7d9fc4"/>
+<text x="450.0" y="345.04" font-size="14" text-anchor="middle"></text>
+<text x="44" y="336" font-size="14" text-anchor="start">PP 组（4 个 Stage）：如 Rank 0、8、16、24 —— 跨机，只在 Stage 边界传激活，可走 InfiniBand</text>
+<text x="44" y="358" font-size="13" fill="#465b53" text-anchor="start">同一 DP 副本的 4 个 Stage 构成一条完整流水线</text>
+<rect x="28" y="374" width="844" height="52" rx="10" fill="#ffedd2" stroke="#d0a36e"/>
+<text x="450.0" y="405.04" font-size="14" text-anchor="middle"></text>
+<text x="44" y="396" font-size="14" text-anchor="start">DP 组（4 个副本）：如 Rank 0、32、64、96（同一 Stage 位置） —— 跨度最大，每步同步一次梯度</text>
+<text x="44" y="418" font-size="13" fill="#465b53" text-anchor="start">DP 通信可与反向计算重叠，对瞬时带宽最不敏感</text>
+<text x="28" y="452" font-size="14" font-weight="700" text-anchor="start">放置总原则：通信越频繁、越在关键路径上，物理距离越近 —— TP 在机内，PP 在同机柜/同 Rail，DP 可跨机柜。</text>
+</g></svg>
